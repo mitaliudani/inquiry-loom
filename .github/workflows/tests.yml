@@ -1,0 +1,22 @@
+name: Research toolkit checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate benchmark
+        run: python3 loom.py validate
+      - name: Run regression tests
+        run: python3 -m unittest -v
+      - name: Check browser script syntax
+        run: node --check lab.js
