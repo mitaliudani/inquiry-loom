@@ -16,7 +16,7 @@ class TestLoom(unittest.TestCase):
     def test_blinded(self):
         rows = list(generate(self.data))
         self.assertTrue(all("reference_answer" not in r for r in rows))
-        self.assertTrue(all("(No sources supplied.)" in r["prompt"] for r in rows if r["condition"] == "missing"))
+        self.assertTrue(all("No evidence supplied." in r["prompt"] for r in rows if r["condition"] == "missing"))
 
     def test_duplicates_rejected(self):
         self.data["cases"].append(copy.deepcopy(self.data["cases"][0]))

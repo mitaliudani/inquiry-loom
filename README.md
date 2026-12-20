@@ -21,3 +21,11 @@ Issues and pull requests are welcome. Please propose a specific improvement, des
 
 ## Status
 Initial public release. Led by Mitali Udani as an independent research project. No institutional affiliation, sponsorship, approval, established adoption, or results are claimed. Code and original project materials are released under the MIT license.
+
+## Analyze exported evaluations (v0.2)
+Use the browser lab to score actual model responses and export its CSV locally. Then run:
+```sh
+python3 analyze.py inquiry-loom-evaluations.csv --output report.json
+python3 -m unittest -v
+```
+The analysis validates identifiers and score ranges, calculates coverage, averages repeated measurements within each experiment cell, and reports descriptive matched-case differences against the direct-prompt baseline. Missing groups are null, never zero. The output omits raw responses and prompts; inspect it for sensitive model labels before sharing. No model runs or empirical findings are included in the repository. Test fixtures are synthetic and used only for regression tests.
