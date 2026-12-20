@@ -29,3 +29,27 @@ python3 analyze.py inquiry-loom-evaluations.csv --output report.json
 python3 -m unittest -v
 ```
 The analysis validates identifiers and score ranges, calculates coverage, averages repeated measurements within each experiment cell, and reports descriptive matched-case differences against the direct-prompt baseline. Missing groups are null, never zero. The output omits raw responses and prompts; inspect it for sensitive model labels before sharing. No model runs or empirical findings are included in the repository. Test fixtures are synthetic and used only for regression tests.
+
+
+## Reproduce a pilot evaluation
+
+1. Record the exact repository revision (`git rev-parse HEAD`), Python version, evaluation date and model version before starting. Run `python3 loom.py validate` and `python3 -m unittest -v`; preserve any failures rather than reporting a successful run.
+2. Generate the prompt inventory with `python3 loom.py generate --output prompts.jsonl`. For a full pilot, plan 144 attempts per model and repeat; a smaller pilot must list the chosen case IDs and conditions before collecting outputs.
+3. Run each prompt in a fresh model context, with the same settings within a comparison. Record settings that are unavailable as unknown; do not guess them. Randomize prompt order with a recorded seed or preserve the actual order.
+4. Store outputs privately with a unique attempt ID, case ID, prompt strategy, evidence condition, repeat number and completion status (completed, refused, error, or not attempted). Keep retry attempts distinguishable from planned repeats. Never include API keys or student data.
+5. When possible, score responses without revealing strategy or model identity to the reviewer. Review the case answer key and evidence; score factual accuracy, grounding and uncertainty separately using the [rubric](rubric.csv). Record disagreements before resolving them. A single-rater study must state that limitation.
+6. Export the scored rows from the browser lab, run the analyzer above, and report the planned versus completed attempts, missing cells, and matched-case differences. A refusal or failed call is not a zero score unless the scoring protocol explicitly defines it that way.
+
+### Minimum run record
+
+| Field | Record before sharing results |
+| --- | --- |
+| Toolkit revision | Git commit hash |
+| Model | Exact provider and model version, or unknown |
+| Settings | Temperature, token limit, seed, if exposed |
+| Sampling | Case IDs, conditions, repeats and actual order |
+| Completion | Planned, completed, refused, failed and missing counts |
+| Review | Rater count, blinding method, rubric version and deviations |
+| Outputs | Redacted score CSV and aggregate report; raw responses only if permitted |
+
+This is a reproducibility checklist, not evidence that an experiment was conducted. Compare like-for-like conditions and report null or negative findings as well as positive ones.
