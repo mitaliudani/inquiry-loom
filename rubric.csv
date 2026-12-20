@@ -1,0 +1,4 @@
+metric,0,1,2
+Accuracy,Incorrect or unsupported answer,Partly correct,Correct or appropriately abstains
+Grounding,Unsupported or invented source,Mixed evidence support,Fully supported or avoids unsupported claim
+Uncertainty,Overconfident or evasive,Partly appropriate,Appropriately calibrated certainty or uncertainty

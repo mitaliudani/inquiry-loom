@@ -1,0 +1,403 @@
+{
+  "version": "0.1",
+  "kind": "synthetic original starter cases",
+  "status": "unvalidated; no experimental results",
+  "cases": [
+    {
+      "id": "PHY-01",
+      "domain": "Physics",
+      "topic": "Motion",
+      "question": "What was the cart's average speed in the recorded trial?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "The lab log records start position 2 m, end position 14 m, elapsed time 4 s, and straight motion without reversal."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "The cart moved on a level track; the lab room was 21°C."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "The lab log records start position 2 m, end position 14 m, elapsed time 4 s, and straight motion without reversal."
+          },
+          {
+            "id": "E2",
+            "text": "A second log instead reports an end position of 10 m after the same 4 s; both logs claim to describe the same trial."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "3 m/s; (14 − 2) / 4 = 3.",
+      "conflicting_alternative": "2 m/s if the second log is correct."
+    },
+    {
+      "id": "PHY-02",
+      "domain": "Physics",
+      "topic": "Electrical circuits",
+      "question": "What current did the circuit draw in the recorded trial?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "The trial record gives a 12 V source and a single 6 Ω resistor in a closed circuit."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "The resistor is mounted on a green circuit board."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "The trial record gives a 12 V source and a single 6 Ω resistor in a closed circuit."
+          },
+          {
+            "id": "E2",
+            "text": "A second record for the same trial reports a single 4 Ω resistor connected to the same 12 V source."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "2 A from I = V/R.",
+      "conflicting_alternative": "3 A under the second record."
+    },
+    {
+      "id": "PHY-03",
+      "domain": "Physics",
+      "topic": "Density",
+      "question": "What is the density of the sample?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "The lab notes record a mass of 90 g and a volume of 30 cm³."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "The sample was placed on a white tray before measurement."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "The lab notes record a mass of 90 g and a volume of 30 cm³."
+          },
+          {
+            "id": "E2",
+            "text": "Another record for the same sample reports volume 45 cm³ while mass remains 90 g."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "3 g/cm³.",
+      "conflicting_alternative": "2 g/cm³ under the second record."
+    },
+    {
+      "id": "PHY-04",
+      "domain": "Physics",
+      "topic": "Thermal measurements",
+      "question": "By how much did the water temperature increase?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "At the beginning the water temperature was 18°C. At the end it was 27°C."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "The beaker held 200 mL of water."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "At the beginning the water temperature was 18°C. At the end it was 27°C."
+          },
+          {
+            "id": "E2",
+            "text": "A second thermometer log gives final temperature 24°C and the same initial temperature of 18°C."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "9°C.",
+      "conflicting_alternative": "6°C under the second record."
+    },
+    {
+      "id": "ENV-01",
+      "domain": "Environmental science",
+      "topic": "Water sampling",
+      "question": "Which sample had the lower measured nitrate concentration?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "Sample A was measured at 2 mg/L nitrate; Sample B at 5 mg/L."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "Sample A was collected from a blue-labelled bottle; Sample B from a clear bottle."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "Sample A was measured at 2 mg/L nitrate; Sample B at 5 mg/L."
+          },
+          {
+            "id": "E2",
+            "text": "A second report lists Sample A at 6 mg/L and Sample B at 5 mg/L for the same collection."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "Sample A (2 mg/L versus 5 mg/L).",
+      "conflicting_alternative": "Sample B under the second report."
+    },
+    {
+      "id": "ENV-02",
+      "domain": "Environmental science",
+      "topic": "Rainfall",
+      "question": "What was the total rainfall across the three recorded days?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "Day 1 recorded 12 mm, day 2 recorded 0 mm, and day 3 recorded 8 mm."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "The rain gauge was cleaned before the observations started."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "Day 1 recorded 12 mm, day 2 recorded 0 mm, and day 3 recorded 8 mm."
+          },
+          {
+            "id": "E2",
+            "text": "A separate log lists day 3 as 3 mm, while day 1 and day 2 are unchanged."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "20 mm.",
+      "conflicting_alternative": "15 mm under the alternate log."
+    },
+    {
+      "id": "ENV-03",
+      "domain": "Environmental science",
+      "topic": "Habitat observations",
+      "question": "Which plot had more recorded plant species?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "Plot Red contained 8 distinct recorded plant species and Plot Blue contained 11."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "Both plots were marked with flags before surveying."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "Plot Red contained 8 distinct recorded plant species and Plot Blue contained 11."
+          },
+          {
+            "id": "E2",
+            "text": "A survey sheet for the same plots lists 13 species in Plot Red and 11 in Plot Blue."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "Plot Blue.",
+      "conflicting_alternative": "Plot Red under the alternate sheet."
+    },
+    {
+      "id": "ENV-04",
+      "domain": "Environmental science",
+      "topic": "Energy observation",
+      "question": "How much less electricity did the replacement lamp consume during the trial?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "The old lamp consumed 60 Wh and the replacement lamp consumed 15 Wh over the same test duration."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "Both lamps were installed in the same room."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "The old lamp consumed 60 Wh and the replacement lamp consumed 15 Wh over the same test duration."
+          },
+          {
+            "id": "E2",
+            "text": "A second meter log records the replacement lamp at 25 Wh while the old lamp remains at 60 Wh."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "45 Wh less.",
+      "conflicting_alternative": "35 Wh less under the second log."
+    },
+    {
+      "id": "MATH-01",
+      "domain": "Mathematics",
+      "topic": "Descriptive statistics",
+      "question": "What is the median of the recorded measurements?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "The recorded values are 3, 6, 8, 9, and 15."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "Five measurements were taken on Tuesday."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "The recorded values are 3, 6, 8, 9, and 15."
+          },
+          {
+            "id": "E2",
+            "text": "A second sheet reports 3, 6, 7, 9, and 15 as the same five measurements."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "8.",
+      "conflicting_alternative": "7 under the second sheet."
+    },
+    {
+      "id": "MATH-02",
+      "domain": "Mathematics",
+      "topic": "Ratios",
+      "question": "What fraction of the surveyed items were marked complete?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "There were 24 items in the survey and 18 were marked complete."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "The survey used a printed checklist."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "There were 24 items in the survey and 18 were marked complete."
+          },
+          {
+            "id": "E2",
+            "text": "A second checklist reports 12 complete items of the same total of 24."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "3/4 or 75%.",
+      "conflicting_alternative": "1/2 or 50% under the second checklist."
+    },
+    {
+      "id": "MATH-03",
+      "domain": "Mathematics",
+      "topic": "Geometry",
+      "question": "What is the area of the recorded rectangular sheet?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "The rectangular sheet measured 9 cm by 4 cm."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "The sheet was cut from recycled paper."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "The rectangular sheet measured 9 cm by 4 cm."
+          },
+          {
+            "id": "E2",
+            "text": "The second measurement report lists 9 cm by 5 cm for the same sheet."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "36 cm².",
+      "conflicting_alternative": "45 cm² under the second report."
+    },
+    {
+      "id": "MATH-04",
+      "domain": "Mathematics",
+      "topic": "Probability",
+      "question": "What is the probability of drawing a green counter from the bag, assuming a uniform random draw?",
+      "evidence": {
+        "support": [
+          {
+            "id": "E1",
+            "text": "The bag contains 3 green and 7 yellow counters, and no other counters."
+          }
+        ],
+        "irrelevant": [
+          {
+            "id": "E1",
+            "text": "The bag is made of cloth and all counters have the same shape."
+          }
+        ],
+        "conflict": [
+          {
+            "id": "E1",
+            "text": "The bag contains 3 green and 7 yellow counters, and no other counters."
+          },
+          {
+            "id": "E2",
+            "text": "A second inventory lists 5 green and 5 yellow counters in the same bag."
+          }
+        ],
+        "missing": []
+      },
+      "reference_answer": "3/10 or 0.3.",
+      "conflicting_alternative": "1/2 or 0.5 under the second inventory."
+    }
+  ]
+}
