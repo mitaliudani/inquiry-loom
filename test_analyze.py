@@ -40,5 +40,33 @@ class TestAnalysis(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(summarize(self.parse([]),BENCHMARK)["models"], {})
 
+    def test_models_never_pair_with_each_other(self):
+        direct = row(fact=0)
+        cite = dict(row("cite", fact=2), model="SECOND FIXTURE")
+        report = summarize(self.parse([direct, cite]), BENCHMARK)
+        for model in report["models"].values():
+            self.assertTrue(all(p["matched_cases"] == 0 for p in model["paired_differences"]))
+            self.assertTrue(all(p["mean_difference"] is None for p in model["paired_differences"]))
+
+    def test_missing_groups_are_null_not_zero(self):
+        report = summarize(self.parse([row(fact=0)]), BENCHMARK)["models"]["TEST FIXTURE"]
+        present = [g for g in report["groups"] if g["cases"]]
+        missing = [g for g in report["groups"] if not g["cases"]]
+        self.assertEqual(len(present), 1)
+        self.assertEqual(present[0]["scores"]["fact"], 0)
+        self.assertTrue(all(g["scores"] is None for g in missing))
+
+    def test_report_excludes_raw_prompt_response(self):
+        fixture = dict(row(), prompt="PRIVATE_PROMPT_SENTINEL", response="PRIVATE_RESPONSE_SENTINEL")
+        result = json.dumps(summarize(self.parse([fixture]), BENCHMARK))
+        self.assertNotIn("PRIVATE_PROMPT_SENTINEL", result)
+        self.assertNotIn("PRIVATE_RESPONSE_SENTINEL", result)
+
+    def test_out_of_range_and_missing_input_rejected(self):
+        with self.assertRaisesRegex(ValueError, "invalid scores"):
+            self.parse([row(fact=3)])
+        with self.assertRaisesRegex(ValueError, "missing model"):
+            self.parse([dict(row(), model="  ")])
+
 if __name__ == "__main__":
     unittest.main()
